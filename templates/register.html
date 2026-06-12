@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign up - Ayo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden bg-white font-sans">
+
+    <div class="flex-1 flex flex-col justify-center items-center p-10">
+        <div class="w-full max-w-[380px]">
+            <h1 class="text-3xl font-semibold text-gray-900 mb-2">Sign up</h1>
+            <p class="text-gray-500 mb-9 text-sm">Please enter your details</p>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="mb-4 p-3 rounded-md text-sm {% if message.tags == 'error' %}bg-red-100 text-red-700{% else %}bg-green-100 text-green-700{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form action="{% url 'register' %}" method="POST">
+                {% csrf_token %}
+
+                <div class="mb-5">
+                    <label for="user" class="block mb-2 text-sm font-medium text-gray-800">Username</label>
+                    <input type="text" id="user" name="username" placeholder="Enter your User" required
+                        class="w-full p-3 border border-gray-300 rounded-md text-sm outline-none transition duration-300 focus:border-red-500 focus:ring-1 focus:ring-red-500">
+                </div>
+
+                <div class="mb-5">
+                    <label for="email" class="block mb-2 text-sm font-medium text-gray-800">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required
+                        class="w-full p-3 border border-gray-300 rounded-md text-sm outline-none transition duration-300 focus:border-red-500 focus:ring-1 focus:ring-red-500">
+                </div>
+
+                <div class="mb-5">
+                    <label for="password" class="block mb-2 text-sm font-medium text-gray-800">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required
+                        class="w-full p-3 border border-gray-300 rounded-md text-sm outline-none transition duration-300 focus:border-red-500 focus:ring-1 focus:ring-red-500">
+                </div>
+
+                <button type="submit" class="w-full bg-[#e53935] hover:bg-[#c62828] text-white p-3 rounded-md font-medium transition duration-300 mb-4 mt-6">
+                    Sign up
+                </button>
+            </form>
+
+            <p class="text-center text-sm text-gray-500 mt-6">
+                Already have an account? <a href="{% url 'login' %}" class="text-gray-900 font-semibold hover:underline">Login</a>
+            </p>
+        </div>
+    </div>
+
+    <div class="hidden md:block flex-1 bg-cover bg-center relative" 
+         style="background-image: url('{% static "images/Kasur1.jpeg" %}');">
+    </div>
+
+</body>
+</html>
